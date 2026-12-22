@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>SFSDrillingKit</AssemblyName>
+    <RootNamespace>SFS.DrillingKit</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>Modding Toolkit/Assets/Plugins/</OutputPath>
+    <SFSManagedDir Condition="'$(SFSManagedDir)' == ''">$(SFS_MANAGED_DIR)</SFSManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="SFSDrillingKit/*.cs" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(SFSManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SFSManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(SFSManagedDir)/UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateSFSManagedDirectory" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(SFSManagedDir)' == ''" Text="Set SFSManagedDir to the SFS game's Managed directory." />
+    <Error Condition="!Exists('$(SFSManagedDir)/Assembly-CSharp.dll')" Text="Assembly-CSharp.dll was not found in SFSManagedDir." />
+    <Error Condition="!Exists('$(SFSManagedDir)/UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found in SFSManagedDir." />
+    <Error Condition="!Exists('$(SFSManagedDir)/UnityEngine.Physics2DModule.dll')" Text="UnityEngine.Physics2DModule.dll was not found in SFSManagedDir." />
+  </Target>
+</Project>
