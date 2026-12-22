@@ -2,9 +2,6 @@ name: Request Unity Activation File
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - copilot/fix-unity-license-activation
 
 jobs:
   request-activation:
