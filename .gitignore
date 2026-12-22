@@ -72,6 +72,11 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Unity activation request and license files
+*.alf
+*.ulf
+
 Modding Toolkit/Library/
 
 Modding Toolkit/.idea/
