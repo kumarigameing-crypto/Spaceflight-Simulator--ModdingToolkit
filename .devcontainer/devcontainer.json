@@ -1,0 +1,23 @@
+{
+  "name": "Unity License Desktop",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "codespaces"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/install-unity-hub.sh",
+  "postStartCommand": "bash .devcontainer/start-unity-hub.sh",
+  "forwardPorts": [6080, 8080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Private cloud desktop",
+      "visibility": "private",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Private license file download",
+      "visibility": "private",
+      "onAutoForward": "notify"
+    }
+  }
+}
