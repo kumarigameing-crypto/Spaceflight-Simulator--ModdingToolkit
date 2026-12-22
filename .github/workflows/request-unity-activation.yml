@@ -1,0 +1,23 @@
+name: Request Unity Activation File
+
+on:
+  workflow_dispatch:
+
+jobs:
+  request-activation:
+    runs-on: ubuntu-latest
+    container:
+      image: unityci/editor:ubuntu-6000.1.17f1-base-4
+    steps:
+      - name: Generate manual activation request
+        shell: bash
+        run: |
+          unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile -
+          test -s Unity_v6000.1.17f1.alf
+
+      - name: Upload activation request
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity_v6000.1.17f1.alf
+          path: Unity_v6000.1.17f1.alf
+          if-no-files-found: error
