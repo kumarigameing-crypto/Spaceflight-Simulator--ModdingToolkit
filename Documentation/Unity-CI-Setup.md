@@ -1,22 +1,19 @@
 # Unity CI setup
 
-## Set up the Unity Personal license
+## Set up the Unity Personal license from a phone
 
-The old GitHub activation-file action is no longer supported. For a Unity Personal license, activate through Unity Hub:
+The **Request Unity Activation File** workflow runs Unity `6000.1.17f1` in GitHub Actions' cloud runner and uploads the manual activation request. No Unity installation or computer is needed on your device.
 
-1. Install Unity Hub and sign in to the Unity account used for the build.
-2. In **Unity Hub → Preferences → Licenses**, choose **Add** and activate a free Personal license.
-3. Locate the generated `Unity_lic.ulf` file:
-   - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
-   - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
-   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
-4. In the repository, open **Settings → Secrets and variables → Actions** and add these repository secrets:
-   - `UNITY_LICENSE`: the complete contents of `Unity_lic.ulf`
+1. In GitHub, open **Actions → Request Unity Activation File**, select **Run workflow**, choose `main`, and start it.
+2. Open the completed run and download the `Unity_v6000.1.17f1.alf` artifact. GitHub may download it as a ZIP; extract the `.alf` file on your phone.
+3. Submit the `.alf` through Unity's [manual activation page](https://license.unity3d.com/manual) and download the resulting `.ulf` file.
+4. In the repository, open **Settings → Secrets and variables → Actions** and add:
+   - `UNITY_LICENSE`: the complete contents of the `.ulf` file
    - `UNITY_EMAIL`: the email address for the Unity account
    - `UNITY_PASSWORD`: the password for the Unity account
 5. Re-run **Build SFS Mobile Part Pack**.
 
-Do not commit the license file or credentials. The project uses Unity `6000.1.17f1`. For a Professional license, use the matching GameCI setup with `UNITY_SERIAL` instead of the Personal license steps.
+Do not commit the license file or credentials. For a Professional license, use the matching GameCI setup with `UNITY_SERIAL` instead of the Personal license steps.
 
 ## Generate the drilling kit assets
 
